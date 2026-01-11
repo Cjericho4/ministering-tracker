@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Diamond/shield shape like Superman logo -->
+  <polygon 
+    points="50,5 95,50 50,95 5,50" 
+    fill="#1e40af" 
+    stroke="#fbbf24" 
+    stroke-width="4"
+  />
+  <!-- Inner diamond -->
+  <polygon 
+    points="50,15 85,50 50,85 15,50" 
+    fill="#2563eb"
+  />
+  <!-- M letter -->
+  <text 
+    x="50" 
+    y="68" 
+    font-family="Arial Black, Arial, sans-serif" 
+    font-size="52" 
+    font-weight="bold"
+    fill="#fbbf24" 
+    text-anchor="middle"
+    style="font-style: italic;"
+  >M</text>
+</svg>

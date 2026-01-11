@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+:root {
+	--color-primary: #3b82f6;
+	--color-primary-hover: #2563eb;
+	--bg-primary: #111827;
+	--bg-secondary: #1f2937;
+	--bg-tertiary: #374151;
+	--text-primary: #f9fafb;
+	--text-secondary: #d1d5db;
+	--text-muted: #9ca3af;
+	--border-color: #374151;
+}
+
+body {
+	font-family: system-ui, -apple-system, sans-serif;
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+}

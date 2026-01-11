@@ -1,0 +1,17 @@
+services:
+  ministering:
+    image: cjericho4/ministering-tracker:latest
+    container_name: ministering-tracker
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - ministering-data:/app/data
+    environment:
+      - DB_PATH=/app/data/ministering.db
+      - ORIGIN=http://localhost:3000
+      # Generate with: openssl rand -hex 32
+      - API_KEY=your-api-key-here
+
+volumes:
+  ministering-data:
