@@ -95,25 +95,120 @@ At the end of each quarter:
 3. All companionships are copied, statuses reset
 4. Starred families with incomplete actions carry over
 
-## Import API
+## API Reference
 
-Bulk import companionships programmatically:
+All API endpoints require `Authorization: Bearer YOUR_API_KEY` header.
+
+### List Companionships
 
 ```bash
-curl -X POST https://your-domain.com/api/import \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_API_KEY" \
-  -d '{
-    "companionships": [
-      {
-        "members": ["Elder Smith", "Elder Jones"],
-        "families": ["Johnson Family", "Williams Family"]
-      }
-    ]
-  }'
+GET /api/companionships
+GET /api/companionships?quarter=2026-Q1
+GET /api/companionships?status=pending
 ```
 
-### Detailed Format
+### Get Single Companionship
+
+```bash
+GET /api/companionships/123
+```
+
+### Lookup by Member Name
+
+Find companionships by member name (useful for upsert logic):
+
+```bash
+# Partial match (default)
+GET /api/companionships/lookup?members=John,Jane
+
+# Exact match
+GET /api/companionships/lookup?members=John Smith&exact=true
+
+# With quarter filter
+GET /api/companionships/lookup?members=Smith&quarter=2026-Q1
+```
+
+Returns:
+```json
+{
+  "companionships": [...],
+  "matches": [
+    { "searchedFor": "John", "found": "John Smith", "companionshipId": 5 }
+  ],
+  "searchTerms": ["John", "Jane"]
+}
+```
+
+### Create Companionship
+
+```bash
+POST /api/companionships
+Content-Type: application/json
+
+{
+  "status": "pending",
+  "quarter": "2026-Q1",
+  "members": ["Elder Smith", "Elder Jones"],
+  "families": ["Johnson Family", "Williams Family"]
+}
+```
+
+### Update Companionship (Full Replace)
+
+Replaces members and families entirely:
+
+```bash
+PUT /api/companionships/123
+Content-Type: application/json
+
+{
+  "status": "scheduled",
+  "members": ["Elder Smith", "Elder Brown"],
+  "families": [
+    { "name": "Johnson Family", "contactStatus": "contacted" },
+    { "name": "Williams Family" }
+  ]
+}
+```
+
+### Patch Companionship (Partial Update)
+
+Updates only companionship fields, leaves members/families unchanged:
+
+```bash
+PATCH /api/companionships/123
+Content-Type: application/json
+
+{
+  "status": "interviewed",
+  "interviewedAt": "2026-01-15T10:00:00Z"
+}
+```
+
+### Delete Companionship
+
+```bash
+DELETE /api/companionships/123
+```
+
+### Bulk Import
+
+```bash
+POST /api/import
+Content-Type: application/json
+
+{
+  "companionships": [
+    {
+      "members": ["Elder Smith", "Elder Jones"],
+      "families": ["Johnson Family", "Williams Family"]
+    }
+  ],
+  "clearExisting": false
+}
+```
+
+### Detailed Import Format
 
 ```json
 {
